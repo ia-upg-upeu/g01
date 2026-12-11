@@ -1,33 +1,38 @@
-# gXX – Nombre del proyecto
+# g01 – Revisión asistida de reportes horarios de demanda eléctrica
 
-> **Plantilla del proyecto aplicado – Inteligencia Artificial (Especialización en Ciencia de Datos, UPeU).**
-> Reemplacen todo lo que está entre `< >` y borren los bloques de instrucciones (las líneas que empiezan con `>`) a medida que completen cada sección.
-
-| | |
+| Campo | Información |
 |---|---|
-| **Grupo** | gXX |
-| **Integrantes** | <Nombre 1 (@usuario1)>, <Nombre 2 (@usuario2)> |
-| **Cliente** | <real o ficticio; si usan una propuesta de caso del profesor, indíquenlo> |
-| **Modalidad** | <texto / imagen / multimodal> |
-| **Estado** | CP1 ☐ · CP2 ☐ · Artículo ☐ · CP3 ☐ · CP4 ☐ · Final ☐ |
+| Grupo | g01 |
+| Integrante | Manuel Tuesta (@MTM-24-DATA) · Trabajo individual |
+| Cliente | Área de Planeamiento de una distribuidora eléctrica ficticia en Iquitos |
+| Modalidad | Datos de entrada en CSV y salida en texto |
+| Estado | CP1 en revisión |
 
 ## 1. Problema y cliente (CP1)
-> ¿Qué problema real resuelven? ¿Quién es el cliente o usuario? ¿Por qué importa? ¿Cómo sabremos que la solución funciona (métricas de éxito)?
 
-<texto>
+Un analista de Planeamiento revisa los registros horarios de demanda eléctrica antes de incorporarlos a un reporte. Cuando encuentra un valor inusual, debe comprobar si corresponde a un cambio real de la demanda o a un error de registro.
 
-**PEAS del agente/aplicación**
+Propongo una aplicación que estime un rango esperado para cada hora y marque los registros que quedan fuera de ese rango. Así, el analista puede revisar primero las horas señaladas y documentar el motivo de la revisión.
+
+El piloto académico usará datos públicos del formulario EIA-930 para el operador PJM, de julio a diciembre de 2025. De los 4.411 registros seleccionados, 4.386 tienen un valor de demanda en megavatios.
+
+**Métricas de éxito.** Mediré el error absoluto medio (MAE) en MW y el porcentaje de observaciones que quedan dentro del intervalo pronosticado. Compararé Chronos antes y después del ajuste en los mismos días de prueba. Para las alertas, mediré precisión, exhaustividad y F1 en casos simulados.
+
+### PEAS del agente o aplicación
 
 | Desempeño | Entorno | Actuadores | Sensores |
 |---|---|---|---|
-| <métricas> | <dónde opera> | <qué produce> | <qué entradas recibe> |
+| Error del pronóstico en MW, cobertura del intervalo y F1 de las alertas simuladas. | Revisión de reportes horarios por un analista de Planeamiento. El piloto trabaja con datos públicos de PJM. | Muestra las horas señaladas y redacta una nota de revisión con referencias. | Recibe el CSV con la demanda, las marcas horarias, el día elegido y las fichas de verificación. |
 
-## 2. Artículo científico base (CP1 · validado por el profesor)
-> Referencia completa, enlace (DOI/arXiv) y, en 3–5 líneas, qué propone el artículo y qué parte se usará en el proyecto.
+[Propuesta completa del CP1](docs/CP1_Propuesta_balance_energia.md)
 
-- **Referencia:** <Autor, A. et al. Título. Venue, año. https://...>
-- **Idea central:** <...>
-- **Qué reproducimos o adaptamos:** <...>
+## 2. Artículo científico base (CP1)
+
+Ansari, A. F., Stella, L., Turkmen, C., Zhang, X., Mercado, P., Shen, H., Shchur, O., Rangapuram, S. S., Pineda Arango, S., Kapoor, S., Zschiegner, J., Maddix, D. C., Wang, H., Mahoney, M. W., Torkkola, K., Wilson, A. G., Bohlke-Schneider, M. y Wang, Y. (2024). *Chronos: Learning the Language of Time Series*. Transactions on Machine Learning Research. https://arxiv.org/abs/2403.07815
+
+El artículo explica cómo Chronos convierte una serie numérica en tokens para pronosticar valores futuros e intervalos. En mi proyecto usaré Chronos-T5 Tiny con 168 horas de historial de PJM para pronosticar las 24 horas siguientes. El programa comparará cada pronóstico con la demanda observada y señalará las horas que el analista debe comprobar.
+
+**Viabilidad técnica.** Partiré de los pesos públicos de `amazon/chronos-t5-tiny` y haré una prueba corta en Google Colab para medir el tiempo y la memoria antes del ajuste completo.
 
 ## 3. Datos (CP2)
 > Fuente, licencia, tamaño, partición (entrenamiento/validación/prueba), preprocesamiento y riesgos (privacidad, sesgos).
