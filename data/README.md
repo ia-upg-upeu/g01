@@ -4,13 +4,8 @@ Los datos completos **no** se versionan. Documenten aquí:
 
 | Conjunto | Fuente / enlace | Licencia | Tamaño | Uso |
 |---|---|---|---|---|
-| <nombre> | <https://...> | <licencia> | <n.º de ejemplos> | entrenamiento / validación / prueba |
+| Demanda horaria de PJM (EIA-930) | [CSV oficial](https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2025_Jul_Dec.csv) | [Política de reutilización de la EIA](https://www.eia.gov/about/) | 4.411 registros de PJM, 4.386 con demanda | Ajuste, validación y prueba |
 
-**Descarga:**
-```bash
-# ejemplo
-python scripts/download_data.py --output data/
-```
 
 La carpeta `data/sample/` puede contener pocos ejemplos pequeños (anonimizados) para pruebas y demostración.
 
