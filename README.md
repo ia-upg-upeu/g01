@@ -35,15 +35,32 @@ El artículo explica cómo Chronos convierte una serie numérica en tokens para 
 **Viabilidad técnica.** Partiré de los pesos públicos de `amazon/chronos-t5-tiny` y haré una prueba corta en Google Colab para medir el tiempo y la memoria antes del ajuste completo.
 
 ## 3. Datos (CP2)
-> Fuente, licencia, tamaño, partición (entrenamiento/validación/prueba), preprocesamiento y riesgos (privacidad, sesgos).
-> **Los datos completos no van al repositorio**: dejen aquí el enlace y las instrucciones de descarga (ver `data/README.md`).
+
+Se usó la demanda eléctrica horaria de PJM, publicada por la U.S. Energy Information Administration (EIA) en el formulario EIA-930. El periodo abarca de julio a diciembre de 2025 en UTC. Consulta la [política de reutilización de la EIA](https://www.eia.gov/about/) y el [registro de la fuente y la preparación de los datos](docs/cp2_report.md#1-origen-y-preparación).
+
+Se filtraron los registros de PJM, se convirtieron las fechas a UTC y la demanda a megavatios (MW), y se construyó una serie con una posición por hora. De las 4.416 horas del periodo, 5 no tenían fila y 25 tenían la demanda vacía. Se conservaron los datos faltantes como valores ausentes y se excluyeron las ventanas incompletas.
+
+| Partición | Periodo en 2025 |
+|---|---|
+| Ajuste | Julio a octubre |
+| Validación | Noviembre |
+| Prueba final | Diciembre |
+
+Cada pronóstico usa las 168 horas anteriores para estimar las 24 horas siguientes. La demanda observada en esas 24 horas es el valor objetivo. Las ventanas se mantienen dentro de su propia partición.
 
 ## 4. Línea base (CP2)
-> Modelo preentrenado elegido (enlace en Hugging Face u otro), cómo se evaluó sin ajuste y resultados.
 
-| Modelo | Métrica 1 | Métrica 2 | Observaciones |
-|---|---|---|---|
-| <modelo base> | | | |
+La línea base principal es [Chronos-T5 Tiny](https://huggingface.co/amazon/chronos-t5-tiny), evaluado con sus pesos preentrenados y sin ajuste. Como referencia simple se usó la demanda de la misma hora de la semana anterior. Ambos métodos se evaluaron sobre las mismas 480 horas del 11 al 30 de noviembre de 2025, en UTC.
+
+| Método | MAE (MW) | RMSE (MW) |
+|---|---:|---:|
+| Misma hora de la semana anterior | 5.316,96 | 6.777,00 |
+| Chronos-T5 Tiny sin ajuste (mediana P50) | 3.186,05 | 4.010,23 |
+
+El MAE mide el promedio de los errores absolutos y el RMSE da más peso a los errores grandes. El intervalo P10–P90 de Chronos cubrió el 64,38 % de los valores observados, frente al 80 % nominal. Diciembre queda reservado para comparar Chronos antes y después del ajuste en el CP3.
+
+[Cuaderno reproducible](notebooks/cp2_pjm_pipeline.ipynb) · [Informe de avance](docs/cp2_report.md)
+
 
 ## 5. Mejora sobre la línea base (CP3)
 > Contribución de ajuste o mejora **acordada con el profesor**. No tiene que ser LoRA: puede ser ajuste fino (completo o eficiente), ingeniería de prompts, RAG, aumento o curaduría de datos, destilación, cambio de arquitectura u otra propuesta justificada. Describan qué hicieron, los parámetros principales y la comparación con la línea base. Detalles en `docs/experiments.md`.
