@@ -48,4 +48,4 @@ La serie corresponde a un solo operador y seis meses. El CSV no trae etiquetas v
 
 Abrir [el cuaderno](../notebooks/cp2_pjm_pipeline.ipynb) en Colab y elegir **Entorno de ejecución → Ejecutar todo**. Para repetir los resultados de este informe, comprobar la huella de la fuente y usar CPU con las dependencias indicadas. La celda 4 instala las bibliotecas de Chronos. Las primeras tres celdas de código preparan los datos, delimitan los bloques y calculan la referencia semanal. El cuaderno registra las versiones, los tiempos y las métricas calculadas.
 
-Para exponer el avance en cinco minutos, mostrar primero el origen y los faltantes. Después explicar la división por fechas y las ventanas de 168 y 24 horas. Cerrar con la comparación de MAE, la cobertura obtenida y la prueba de viabilidad pendiente para CP3.
+
