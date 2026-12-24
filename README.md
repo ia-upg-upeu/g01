@@ -75,6 +75,7 @@ Se ajustaron los pesos de Chronos-T5 Tiny con demanda de PJM de julio a octubre 
 El MAE del Tiny ajustado bajó 12,77 % frente al Tiny sin ajuste. [Informe del CP3](docs/cp3_report.md) · [Registro de experimentos](docs/experiments.md) · [Código y configuración](src/project/cp3/) · [Diapositivas del artículo base](docs/presentations/base-paper.pdf)
 
 **Pesos ajustados.** Archivo externo `Pesos_Chronos_T5_Tiny_CP3.zip`, licencia Apache-2.0. La huella del archivo de pesos se registra en el informe del CP3.
+https://drive.google.com/file/d/1QBIBjSj4ySzzNQ2wE9n_68BTa2J2cAHT/view?usp=sharing
 
 ## 6. Aplicación con LLM/VLM: RAG y/o agentes (CP4)
 > Arquitectura (diagrama), componentes, herramientas del agente, fuente de documentos del RAG y ejemplos de uso.
