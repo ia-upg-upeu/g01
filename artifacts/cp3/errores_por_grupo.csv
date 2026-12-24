@@ -1,0 +1,7 @@
+grupo,metodo,horas,mae_mw,rmse_mw
+Fin de semana UTC,Referencia semanal,144,7155.243055555556,8794.988538698235
+Fin de semana UTC,Tiny sin ajuste,144,5350.310221354167,7696.503753612511
+Fin de semana UTC,Tiny ajustado,144,3920.60009765625,5887.331016967899
+Lunes a viernes UTC,Referencia semanal,432,10507.81712962963,12833.433901030918
+Lunes a viernes UTC,Tiny sin ajuste,432,5638.909794560185,7093.317274229295
+Lunes a viernes UTC,Tiny ajustado,432,5167.92847583912,6654.111999407282

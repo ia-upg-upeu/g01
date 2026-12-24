@@ -1,0 +1,16 @@
+CP3 | dispositivo cpu | 115 días de ajuste y 20 de validación
+Paso  20 | pérdida ajuste 2.19483 | validación 1.75599
+Paso  40 | pérdida ajuste 1.81026 | validación 1.67899
+Paso  60 | pérdida ajuste 1.69764 | validación 1.66957
+Paso  80 | pérdida ajuste 1.61556 | validación 1.64549
+Paso 100 | pérdida ajuste 1.57965 | validación 1.66865
+Paso 120 | pérdida ajuste 1.55667 | validación 1.67754
+Paso 140 | pérdida ajuste 1.51784 | validación 1.67291
+Paso 160 | pérdida ajuste 1.50067 | validación 1.71616
+Paso 180 | pérdida ajuste 1.47454 | validación 1.74686
+Paso 200 | pérdida ajuste 1.48045 | validación 1.72733
+`generation_config` default values have been modified to match model-specific defaults: {'decoder_start_token_id': 0}. If this is not desired, please set these values explicitly.
+            metodo  horas    mae_mw    rmse_mw  coverage  pinball_p10_mw  pinball_p50_mw  pinball_p90_mw
+Referencia semanal    576 9669.6736 11952.4359       NaN             NaN             NaN             NaN
+   Tiny sin ajuste    576 5566.7599  7248.8209    0.5382       1519.2558       2783.3800       1531.4736
+     Tiny ajustado    576 4856.0964  6470.9405    0.5208       1269.7663       2428.0482       1487.0611

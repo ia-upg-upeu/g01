@@ -1,0 +1,18 @@
+{
+  "version": "cp3-v1.0.0",
+  "model": "amazon/chronos-t5-tiny",
+  "revision": "29d808298f1a62493e7b9a5e08529d0d930fa189",
+  "eia_csv_sha256": "1146158b972439db7c7f4cc7d0491e07644ddbf244d03b8ecb44cb2c833d10f1",
+  "context": 168,
+  "horizon": 24,
+  "batch_size": 8,
+  "steps": 200,
+  "validation_every": 20,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "seed": 42,
+  "num_samples": 20,
+  "threads": 4,
+  "synthetic_stride": 24,
+  "synthetic_change_fraction": 0.30
+}
