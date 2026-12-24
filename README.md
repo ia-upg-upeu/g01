@@ -63,14 +63,19 @@ El MAE mide el promedio de los errores absolutos y el RMSE da más peso a los er
 
 
 ## 5. Mejora sobre la línea base (CP3)
-> Contribución de ajuste o mejora **acordada con el profesor**. No tiene que ser LoRA: puede ser ajuste fino (completo o eficiente), ingeniería de prompts, RAG, aumento o curaduría de datos, destilación, cambio de arquitectura u otra propuesta justificada. Describan qué hicieron, los parámetros principales y la comparación con la línea base. Detalles en `docs/experiments.md`.
 
-- **Mejora acordada:** <descripción y fecha del acuerdo con el profesor>
+Se ajustaron los pesos de Chronos-T5 Tiny con demanda de PJM de julio a octubre de 2025. Se eligió el paso **80** mediante validación en noviembre. En la prueba final se evaluaron los tres métodos en las mismas 576 horas de diciembre, del 8 al 31 en UTC.
 
-| Modelo / versión | Métrica 1 | Métrica 2 | Δ vs. línea base |
-|---|---|---|---|
-| Línea base | | | |
-| Con la mejora | | | |
+| Método | Horas | MAE (MW) | RMSE (MW) | Cobertura P10–P90 |
+|---|---:|---:|---:|---:|
+| Referencia semanal | 576 | 9.669,67 | 11.952,44 | Sin intervalo |
+| Tiny sin ajuste | 576 | 5.566,76 | 7.248,82 | 53,82 % |
+| Tiny ajustado | 576 | 4.856,10 | 6.470,94 | 52,08 % |
+
+El MAE del Tiny ajustado bajó 12,77 % frente al Tiny sin ajuste. [Informe del CP3](docs/cp3_report.md) · [Registro de experimentos](docs/experiments.md) · [Código y configuración](src/project/cp3/) · [Diapositivas del artículo base](docs/presentations/base-paper.pdf)
+
+**Pesos ajustados.** Archivo externo `Pesos_Chronos_T5_Tiny_CP3.zip`, licencia Apache-2.0. La huella del archivo de pesos se registra en el informe del CP3.
+https://drive.google.com/file/d/1QBIBjSj4ySzzNQ2wE9n_68BTa2J2cAHT/view?usp=sharing
 
 ## 6. Aplicación con LLM/VLM: RAG y/o agentes (CP4)
 > Arquitectura (diagrama), componentes, herramientas del agente, fuente de documentos del RAG y ejemplos de uso.
