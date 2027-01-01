@@ -1,0 +1,33 @@
+                               metodo  horas      mae_mw      rmse_mw  cubiertas  cobertura     ancho_mw  bajo_p10  sobre_p90  pinball_p10  pinball_p50  pinball_p90
+                   Referencia semanal    576 9669.673611 11952.435949        NaN        NaN          NaN       NaN        NaN          NaN          NaN          NaN
+              Chronos Tiny sin ajuste    576 5566.759717  7248.820671      310.0   0.538194 10676.706684     169.0       97.0  1519.255836  2783.379859  1531.473501
+                Chronos Tiny ajustado    576 4856.096380  6470.940493      300.0   0.520833  8531.788286     148.0      128.0  1269.766218  2428.048190  1487.061124
+        GB por cuantiles preentrenado    576 6916.296766  8647.238984      340.0   0.590278 14255.198083     134.0      102.0  1507.189651  3458.148383  1728.244242
+            GB por cuantiles ajustado    576 6596.634943  8354.717583      333.0   0.578125 12670.632544     122.0      121.0  1501.689320  3298.317471  1862.501026
+GB por cuantiles ajustado y calibrado    576 6596.634943  8354.717583      363.0   0.630208 14280.540532     101.0      112.0  1428.713345  3298.317471  1780.719836
+{
+  "version": "pjm-cp3-cp4-v1.0.0",
+  "seed": 42,
+  "base_trees": 100,
+  "extra_trees": 65,
+  "learning_rate": 0.045,
+  "max_depth": 2,
+  "min_samples_leaf": 32,
+  "target_coverage": 0.8,
+  "preentrenamiento_horas": 4152,
+  "ajuste_horas": 2760,
+  "validacion_horas": 480,
+  "prueba_horas": 576,
+  "correccion_por_lado_mw": 804.9539938613743,
+  "orden_calibracion": 385,
+  "preentrenamiento_s": 1.994269407000047,
+  "ajuste_s": 0.8798308969999198,
+  "calibracion_s": 0.001424549000148545,
+  "inferencia_576_s": 0.0013004830002500967,
+  "pipeline_s": 3.103162183999757,
+  "pico_rss_mib": 152.59375,
+  "python": "3.12.16",
+  "sklearn": "1.8.0",
+  "plataforma": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "dispositivo": "CPU"
+}
