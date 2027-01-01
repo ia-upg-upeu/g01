@@ -1,0 +1,11 @@
+caso,resultado,tipo,ancho_alto,llm_s,api_s,nota
+2025-12-08,OK,Pronóstico + nota,True,0.936,0.974,Consulta el intervalo más ancho antes de comunicar las cifras a otras personas.
+2025-12-14,OK,Pronóstico + nota,True,0.514,0.543,Consulta el intervalo más ancho antes de comunicar las cifras a otras personas.
+2025-12-24,OK,Pronóstico + nota,False,0.601,0.627,Incluye la hora del pico previsto y su intervalo en la nota para el siguiente turno.
+2025-12-25,OK,Pronóstico + nota,False,0.567,0.588,Incluye la hora del pico previsto y su intervalo en la nota para el siguiente turno.
+2025-12-28,OK,Pronóstico + nota,True,0.496,0.516,Consulta el intervalo más ancho antes de comunicar las cifras a otras personas.
+2025-12-31,OK,Pronóstico + nota,False,0.635,0.661,Incluye la hora del pico previsto y su intervalo en la nota para el siguiente turno.
+CSV válido,OK,Coincide con ejemplo integrado,,,,
+Historial incompleto,OK,Rechazo controlado,,,,
+Columnas incorrectas,OK,Rechazo controlado,,,,
+Fecha inválida,OK,Rechazo controlado,,,,

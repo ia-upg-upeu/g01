@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pronóstico de demanda PJM · CP4</title>
+<style>
+:root{--ink:#172d3a;--muted:#466070;--paper:#f0f5f3;--teal:#006458;--line:#cedbd8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+header{background:#143744;color:white;padding:1.7rem max(1.2rem,calc((100vw - 1080px)/2)) 2rem}
+header p{margin:0;color:#c5e5dd}h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.1;margin:.25rem 0 .55rem}
+main{max-width:1120px;margin:auto;padding:1.25rem}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:1.4rem;margin-bottom:1rem}
+h2,h3{margin:0 0 .5rem;line-height:1.25}p{margin:.45rem 0}.controls,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+label{display:block;font-weight:700}input,button{max-width:100%;font:inherit}input{margin:.2rem 0;padding:.4rem;border:1px solid var(--line);border-radius:6px}
+button{background:var(--teal);color:white;font-weight:700;border:0;border-radius:8px;padding:.68rem 1.2rem;cursor:pointer}button:disabled{opacity:.6}
+.actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:.9rem}a{color:var(--teal);font-weight:650}
+small,.muted{color:var(--muted)}.stats div{background:#eaf4ef;padding:.8rem;border-radius:8px}
+.stats strong{display:block;font-size:1.35rem}.note{border-left:4px solid var(--teal);padding-left:1rem;margin-top:1rem}canvas{width:100%;margin-top:1rem}
+table{width:100%;border-collapse:collapse;text-align:right}th,td{padding:.5rem;border-bottom:1px solid var(--line)}th{background:#e8f2ef}
+th:first-child,td:first-child{text-align:left}.wide{overflow-x:auto}summary{cursor:pointer;font-weight:700}
+:focus-visible{outline:3px solid #b85a00;outline-offset:3px}#status{font-weight:650}
+</style>
+</head>
+<body>
+<header><p>CP4 · Demanda eléctrica</p><h1>Pronóstico de demanda PJM</h1><p>Horizonte de 24 horas e intervalo de predicción en megavatios.</p></header>
+<main>
+<section class="card">
+<h2>Preparar el pronóstico</h2>
+<form id="form"><div class="controls">
+<div><label for="fecha">Fecha del pronóstico (UTC)</label><input type="date" required id="fecha" value="2025-12-08"></div>
+<div><label for="archivo">Historial CSV (opcional)</label><input id="archivo" type="file" accept=".csv,text/csv" aria-describedby="ayuda"><p id="ayuda"><small>Se requieren las 168 horas anteriores. Si omites el archivo se usa la serie de demostración.</small></p></div>
+</div><div class="actions"><button id="run">Pronosticar 24 horas</button><a href="/ejemplo.csv" download>Descargar CSV de ejemplo</a></div>
+</form><p id="status" role="status"></p>
+</section>
+<section class="card" id="results" hidden>
+<h2 id="title">Resultado</h2>
+<div class="stats"><div>Pico previsto (P50)<strong id="pico"></strong></div><div>Intervalo en la hora pico<strong id="intervalo"></strong></div><div>Mayor incertidumbre<strong id="incertidumbre"></strong></div></div>
+<div class="note"><h3>Nota para revisión</h3><p id="nota"></p><small id="latencia"></small></div>
+<canvas id="chart" width="1000" height="270" role="img" aria-label="Línea del pronóstico P50 y banda del intervalo calibrado"></canvas>
+<p class="muted">Línea oscura · Pronóstico central. Banda verde · Intervalo calibrado. Objetivo nominal 80 %. Cobertura observada en la prueba CP3 63,02 %.</p>
+<details><summary>Ver tabla de las 24 horas</summary><div class="wide"><table><thead><tr><th>Hora UTC</th><th>Límite inferior (MW)</th><th>P50 (MW)</th><th>Límite superior (MW)</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+</section>
+</main>
+<script>
+const by=id=>document.getElementById(id);
+const number=new Intl.NumberFormat('es-ES',{maximumFractionDigits:1,useGrouping:'always'});
+const mw=value=>number.format(value)+' MW';
+function chart(data){
+ const canvas=by('chart'), c=canvas.getContext('2d'), w=canvas.width, h=canvas.height;
+ c.clearRect(0,0,w,h);
+ const lo=Math.min(...data.map(row=>row.p10)), hi=Math.max(...data.map(row=>row.p90));
+ const x=i=>96+i*(w-120)/23, y=v=>22+(hi-v)*(h-66)/Math.max(1,hi-lo);
+ c.font='16px system-ui';c.strokeStyle='#d5e2dd';c.fillStyle='#466070';
+ for(let i=0;i<=4;i++){const val=lo+(hi-lo)*i/4;const py=y(val);c.beginPath();c.moveTo(91,py);c.lineTo(w-20,py);c.stroke();c.fillText(number.format(Math.round(val)),10,py+5);}
+ for(const i of [0,4,8,12,16,20,23]) c.fillText(data[i].hora,x(i)-18,h-15);
+ c.fillStyle='#c6e6d9';c.beginPath();c.moveTo(x(0),y(data[0].p90));
+ data.forEach((r,i)=>c.lineTo(x(i),y(r.p90)));
+ for(let i=data.length-1;i>=0;i--) c.lineTo(x(i),y(data[i].p10));
+ c.closePath();c.fill();
+ c.beginPath();c.moveTo(x(0),y(data[0].p50));data.forEach((r,i)=>c.lineTo(x(i),y(r.p50)));
+ c.lineWidth=3;c.strokeStyle='#006458';c.stroke();c.lineWidth=1;
+}
+by('form').addEventListener('submit', async event=>{
+ event.preventDefault();by('run').disabled=true;by('status').textContent='Procesando el historial…';by('results').hidden=true;
+ try{
+  const file=by('archivo').files[0];
+  if(file && file.size>1800000) throw Error('Selecciona un CSV de menos de 1,8 MB.');
+  const response=await fetch('/pronosticar',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({fecha:by('fecha').value,csv:file?await file.text():null})});
+  const data=await response.json();
+  if(!response.ok) throw Error(data.error);
+  const info=data.datos;
+  by('title').textContent='Pronóstico · '+info.fecha;
+  by('pico').textContent=mw(info.p50_pico)+' · '+info.hora_pico_utc+' UTC';
+  by('intervalo').textContent=mw(info.inferior_pico)+' a '+mw(info.superior_pico);
+  by('incertidumbre').textContent=info.hora_intervalo_mas_ancho_utc+' UTC';
+  by('nota').textContent=data.nota;
+  by('latencia').textContent='Pronóstico '+data.segundos_pronostico+' s · Redactor '+(data.segundos_llm===null?'no disponible':data.segundos_llm+' s');
+  by('rows').replaceChildren(...data.filas.map(row=>{
+   const tr=document.createElement('tr');
+   for(const value of [row.hora,mw(row.p10),mw(row.p50),mw(row.p90)]){const td=document.createElement('td');td.textContent=value;tr.append(td);}
+   return tr;
+  }));
+  by('results').hidden=false;chart(data.filas);by('status').textContent='Pronóstico listo.';
+ }catch(error){by('status').textContent='Revisa la entrada. '+error.message;}
+ finally{by('run').disabled=false;}
+});
+</script>
+</body>
+</html>
